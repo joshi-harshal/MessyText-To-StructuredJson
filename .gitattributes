@@ -1,0 +1,8 @@
+# Normalise line endings so Windows/Linux checkouts produce identical diffs
+* text=auto
+
+# Binary files: never attempt text conversion
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary

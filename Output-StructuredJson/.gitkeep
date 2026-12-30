@@ -1,0 +1,3 @@
+# Keeps the output folder in git. Generated JSON is NEVER committed:
+#   .gitignore -> "Output-StructuredJson/*"  +  "!Output-StructuredJson/.gitkeep"
+# From steps S3/S6 onwards the tool writes one <input-stem>.json per document here.

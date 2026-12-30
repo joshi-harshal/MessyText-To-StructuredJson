@@ -1,0 +1,5 @@
+# No third-party dependencies yet - the boilerplate uses only the standard library.
+#
+# Add when the matching roadmap step is implemented:
+# pypdf>=4.0         # S8: reading text from .pdf files
+# pytest>=8.0        # S5/S7: unit tests

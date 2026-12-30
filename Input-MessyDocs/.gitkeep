@@ -1,0 +1,3 @@
+# Keeps the input folder in git. Real documents are NEVER committed:
+#   .gitignore -> "Input-MessyDocs/*"  +  "!Input-MessyDocs/.gitkeep"
+# Drop the messy .txt / .text / .pdf files to convert in this folder.
