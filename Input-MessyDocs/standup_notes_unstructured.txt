@@ -1,0 +1,6 @@
+12/30 sync - backend migration
+attendees: @mike, @priya, @devon
+
+mike mentioned the staging DB is still throwing timeout errors on large queries. he's gonna look into indexing the orders table by friday. priya finished the auth middleware!! ready for code review, devon said he'll review it today EOD. 
+
+also we still haven't picked a cutover date yet, need to check with product next week. blockers: waiting on AWS quota increase (ticket #9941).

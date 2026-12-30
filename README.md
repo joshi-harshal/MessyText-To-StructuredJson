@@ -107,7 +107,12 @@ python -m messytext_to_json --list
 python -m messytext_to_json --input-dir some\folder --output-dir some\output
 ```
 
-Right now a real conversion stops with a single plain line:
+The repo ships ten synthetic documents in `Input-MessyDocs/` - a clean invoice, an
+OCR-scrambled receipt, a customer email in `.txt` and `.pdf`, a vendor letter, a standup
+note, plus `.docx` / `.log` fixtures for the "unsupported type" paths. They contain no real
+data, so the commands below work on a fresh clone.
+
+Right now a real conversion stops with a single plain line and exit code **3**:
 
 ```
 ConversionPipeline.run() is not yet implemented - roadmap S6.
@@ -118,7 +123,7 @@ Each `roadmap S<n>` id names the development step that will implement that piece
 ### Point at a file, or at a folder
 
 ```bash
-# convert everything in the input folder (current behaviour)
+# convert everything in the input folder (the default)
 python -m messytext_to_json
 
 # convert ONE file from the input folder
@@ -138,9 +143,21 @@ python -m messytext_to_json --list invoice.txt
 inside it; nothing given means the input folder (`Input-MessyDocs/` or `--input-dir`).
 Output always goes to `--output-dir`.
 
-> ⚠️ **Planned as step S1c - not implemented yet.** Today the CLI accepts only the options
-> shown above; a positional file/folder argument is rejected with
-> `error: unrecognized arguments: invoice.txt`.
+> ℹ️ **Implemented as step S1c.** `--list` previews the same selection, a target that
+> matches nothing is reported (exit code 1) together with the documents that *are*
+> available, and an unsupported type lists the accepted extensions.
+
+### Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | The requested work happened: files were converted, or `--list` found documents |
+| `1` | A problem was reported and nothing was converted - target not found, unsupported type, or nothing supported in the folder |
+| `2` | Bad command line (argparse) |
+| `3` | Conversion is still a stub - `run()` is not implemented yet (roadmap S2-S6) |
+
+An empty selection exits `1`, not `0`, so a script or CI job can tell "nothing matched"
+from "worked fine".
 
 ---
 

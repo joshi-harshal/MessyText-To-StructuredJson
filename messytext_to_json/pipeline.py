@@ -43,8 +43,14 @@ class ConversionPipeline:
             writer=JsonWriter(settings.output_dir),
         )
 
-    def iter_input_files(self) -> list[Path]:
-        """Return every supported file in the input folder, sorted by name."""
+    def iter_input_files(self, single_file_only: Path | None = None) -> list[Path]:
+        """Return every supported file in the input folder, sorted by name.
+
+        Args:
+            single_file_only: When given, return just this one file.
+        """
+        if single_file_only is not None:
+            return [single_file_only]
         input_dir = self.settings.input_dir
         if not input_dir.is_dir():
             return []
@@ -77,10 +83,11 @@ class ConversionPipeline:
     def run(self) -> list[Path]:
         """Convert every input file and return the paths of the written JSON files."""
         # TODO (S6): implement me.
-        #   for path in self.iter_input_files():
+        #   for path in self.iter_input_files():   # pass single_file_only from main()
         #       record = self.convert_file(path)
         #       written.append(self.writer.write(record))
-        # Decide what to do with a failing file: stop, or collect and continue?
+        # main() already resolves the target, so give run() that list (or the
+        # single_file_only value) instead of re-scanning blindly.
         raise NotImplementedError(
             "ConversionPipeline.run() is not yet implemented - roadmap S6."
         )

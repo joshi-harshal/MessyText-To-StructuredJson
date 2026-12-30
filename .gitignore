@@ -21,9 +21,21 @@ venv/
 Project plan.md
 Implementation-Plan.md
 
-# Real/private documents must not be committed - only the folder itself is tracked
+# Real/private documents must not be committed. Only the folder marker and the
+# synthetic samples allow-listed below are tracked; anything else dropped into
+# this folder stays local.
 Input-MessyDocs/*
 !Input-MessyDocs/.gitkeep
+!Input-MessyDocs/application_error_log.log
+!Input-MessyDocs/customer_email.pdf
+!Input-MessyDocs/customer_email.txt
+!Input-MessyDocs/customer_email_error.pdf
+!Input-MessyDocs/invoice_acme.txt
+!Input-MessyDocs/invoice_ocr.txt
+!Input-MessyDocs/letter.text
+!Input-MessyDocs/letter_vendor.txt
+!Input-MessyDocs/notes.docx
+!Input-MessyDocs/standup_notes_unstructured.txt
 
 # Generated output: keep the folder, ignore the generated JSON files
 Output-StructuredJson/*

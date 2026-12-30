@@ -1,0 +1,5 @@
+INVOICE
+Vendor: Acme Supplies Ltd
+Invoice No: INV-1042
+Date: 2026-11-03
+Total: 1234.50 USD
